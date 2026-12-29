@@ -7,6 +7,8 @@
     <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux-8B5CF6?style=flat-square" alt="Windows and Linux" />
     <img src="https://img.shields.io/badge/Shell-Batch%20%2B%20PowerShell%20%7C%20Bash-5391FE?style=flat-square" alt="Batch + PowerShell | Bash" />
     <img src="https://img.shields.io/badge/Zero%20Dependencies-Single%20File-22C55E?style=flat-square" alt="Zero Dependencies" />
+    <img src="https://github.com/AliMalekian/speedtune-tool/actions/workflows/validate.yml/badge.svg" alt="CI Status" />
+
     <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License" />
   </p>
 </div>
@@ -47,3 +49,15 @@ chmod +x speedtune.sh
 ## License
 
 Released under the [MIT License](LICENSE).
+
+---
+
+## More Zero-Dependency Tools
+
+| Tool | Description |
+| :--- | :--- |
+| **[NetFix](https://github.com/AliMalekian/netfix-tool)** | Network repair, proxy/DNS reset, captive portal helper & live speed monitor |
+| **[PortGuard](https://github.com/AliMalekian/portguard-tool)** | Port inspector, conflict detector, dev-port dashboard & process manager |
+| **[DiskRescue](https://github.com/AliMalekian/diskrescue-tool)** | Storage analyzer, large-file finder & safe temp/dev cache cleaner |
+| **[PCInspect](https://github.com/AliMalekian/pcinspect-tool)** | Used PC hardware health checker, battery report & CPU/RAM/Disk benchmark |
+| **[SpeedTune](https://github.com/AliMalekian/speedtune-tool)** | Low-resource performance tuner, Hibernate/Sleep & startup app manager |

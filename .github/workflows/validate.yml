@@ -1,0 +1,38 @@
+name: Validate Scripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax, LF line endings, and pure ASCII
+        run: |
+          bash -n speedtune.sh
+          ! grep -q \$'\r' speedtune.sh
+          LC_ALL=C grep -qP '[^\x00-\x7F]' speedtune.sh && exit 1 || true
+          echo "Linux script validation PASSED"
+
+  validate-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PowerShell AST, pure ASCII, and batch header
+        shell: pwsh
+        run: |
+          $raw = [System.IO.File]::ReadAllText("SpeedTune.bat", [System.Text.Encoding]::ASCII)
+          $bytes = [System.IO.File]::ReadAllBytes("SpeedTune.bat")
+          if (($bytes | Where-Object { $_ -gt 127 }).Count -gt 0) { throw "Non-ASCII bytes found" }
+          $parts = [regex]::Split($raw, '(?m)^#__PS_START__\r?$')
+          if ($parts.Length -lt 2) { throw "Missing #__PS_START__ marker" }
+          $badEcho = ($parts[0] -split "\r?\n") | Where-Object { $_ -match '^\s*echo\b.*[()]' }
+          if ($badEcho) { throw "Unescaped parentheses in batch echo: $badEcho" }
+          $errs = $null; $toks = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseInput($parts[1], [ref]$toks, [ref]$errs)
+          if ($errs.Count -gt 0) { throw "PowerShell syntax errors: $($errs -join '; ')" }
+          Write-Host "Windows script validation PASSED"
